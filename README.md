@@ -4,7 +4,9 @@ Meterwise is a free LLM cost checkup for engineers and founders paying for API u
 
 **Repository:** https://github.com/Nikitha1727/meterwise-llm-optimizer
 
-**Live deployment:** Pending — replace with your Vercel URL before submission.
+**Live deployment:** [meterwise-llm-optimizer.vercel.app](https://meterwise-llm-optimizer.vercel.app)
+
+**Setup status:** The manual calculator is deployed. Database storage, AI intake and transactional email still need private service configuration.
 **Demo video:** Pending — record a 2–3 minute walkthrough and add the link before submission.
 
 ![Desktop workload form](public/screenshots/desktop.png)
@@ -39,7 +41,7 @@ AI and email secrets never enter the client. Missing configuration produces a cl
 - **Supabase:** Open [the dashboard](https://supabase.com/dashboard), create a project and choose a database password privately. Run `db/schema.sql` in SQL Editor. Use Connect to copy a pooled Postgres connection string; replace its password placeholder locally. [Connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres).
 - **Anthropic:** Open [Claude Console](https://console.anthropic.com/), create a dedicated API key for this app and place it in `ANTHROPIC_API_KEY`. API billing is separate from a chat subscription. Complete any billing steps yourself; do not share the key. [API guide](https://platform.claude.com/docs/en/api/overview).
 - **Resend:** Open [Resend](https://resend.com), create an API key, add a domain you own, and follow its DNS verification steps. Set `EMAIL_FROM` to an address at that verified domain. A public launch needs a verified sending domain; the default testing sender is restricted. [Domain guide](https://resend.com/docs/dashboard/domains/introduction).
-- **Vercel:** Open [the new-project screen](https://vercel.com/new), import this GitHub repository, add the private environment variables and deploy. Set `APP_URL` to the resulting origin and redeploy. [Git deployment guide](https://vercel.com/docs/git).
+- **Vercel:** This repository is already connected to the [Meterwise Vercel project](https://vercel.com/nikithas-projects-1d5cc8ec/meterwise-llm-optimizer). Add private environment variables in that existing project, set `APP_URL` to the live origin and redeploy. Future pushes to `main` deploy automatically. [Git deployment guide](https://vercel.com/docs/git).
 
 A private `.env.local` has been prepared locally with a random rate-limit secret; it is ignored by Git. Copy its variable values into Vercel privately. Do not upload that file or paste secrets in chat.
 
@@ -68,8 +70,8 @@ CI runs lint, type-check, tests and build on pushes to `main` and pull requests.
 ## Before submitting
 
 - Connect Postgres, Anthropic and Resend; verify a real intake → review → report → email → public URL flow.
-- Add the live URL and demo video above. Verify the generated PNG and share card on the deployed origin.
-- Run Lighthouse on the **deployed mobile URL** and enter the actual scores in TESTS.md. Local scores are useful but do not satisfy the assignment.
+- Add the demo video above. Verify the generated PNG and share card after connecting the database.
+- The deployed mobile Lighthouse check passed at **100 / 100 / 96** (performance / accessibility / best practices); see the saved report in TESTS.md. Recheck after significant changes.
 - Complete BUILD_LOG.md daily, commit on at least five real days within your six-day window, and finish your personal RETRO.md answers.
 - Conduct three real customer conversations and replace the templates. These cannot be generated honestly.
 

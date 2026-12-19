@@ -36,13 +36,20 @@ Local desktop/mobile screenshots are in `public/screenshots/`. Automated browser
 - `npm run test:browser`: all assertions passed; no axe violations on desktop or mobile results.
 - Lighthouse against the final local production homepage: Performance **100**, Accessibility **100**, Best Practices **96**, mobile defaults. An earlier run scored 69/96/96 while dependencies and previews were being repaired; the final run used the rebuilt production server and corrected text contrast. These are **local**, not deployed scores.
 
-## Required live checks — pending credentials and deployment
+## Observed deployed results — 2026-12-19
+
+- Public homepage: https://meterwise-llm-optimizer.vercel.app returned HTTP 200.
+- Vercel reported the production deployment successful for commit `0fc706e`.
+- `TEST_URL=https://meterwise-llm-optimizer.vercel.app npm run test:browser`: passed desktop/mobile calculations, persistence, add/remove, mocked fallback, no horizontal overflow and axe checks. No live AI calls or emails were sent.
+
+- Deployed mobile Lighthouse: **Performance 100, Accessibility 100, Best Practices 96** on 2026-12-19 at https://meterwise-llm-optimizer.vercel.app/. All assignment thresholds met. [Saved audit](reports/lighthouse-mobile.json).
+
+## Required live checks — pending service credentials
 
 - Real Anthropic extraction, review and inferred values; timeout and invalid response fallback.
 - Postgres durable report save, separate private lead row, Resend receipt, and safe retry.
 - Parallel intake attempts against Postgres: 200 allowed reservations/24h, no 201st call; IP limits persist across instances.
 - Public report and PNG reachable anonymously; HTML contains OG and Twitter card tags; no lead data appears.
-- Hosted mobile Lighthouse: Performance >=85, Accessibility >=90, Best Practices >=90. Record URL, date, report artifact and actual scores here.
-- GitHub latest commit green CI after push.
+- Confirm GitHub latest commit has green CI after the final submission changes.
 
 No live service or deployed Lighthouse success is claimed without observing it.
