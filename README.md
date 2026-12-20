@@ -6,7 +6,7 @@ Meterwise is a free LLM cost checkup for engineers and founders paying for API u
 
 **Live deployment:** [meterwise-llm-optimizer.vercel.app](https://meterwise-llm-optimizer.vercel.app)
 
-**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The three required database/origin/rate-limit variables are saved in Vercel Production; deployment verification is pending. AI intake and transactional email still need private service configuration.
+**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The production Vercel app is connected through the transaction pooler: report saving, public pages, share metadata and PNG generation passed on 2026-12-21 (IST). AI intake and transactional email still need private service configuration.
 **Demo video:** Pending — record a 2–3 minute walkthrough and add the link before submission.
 
 ![Desktop workload form](public/screenshots/desktop.png)
@@ -77,8 +77,8 @@ CI runs lint, type-check, tests and build on pushes to `main` and pull requests.
 
 ## Before submitting
 
-- Connect Postgres, Anthropic and Resend; verify a real intake → review → report → email → public URL flow.
-- Add the demo video above. Verify the generated PNG and share card after connecting the database.
+- Connect Anthropic and Resend; verify a real intake → review → report → email → public URL flow. Postgres report saving is verified on the live site.
+- Add the demo video above. Public report pages, share metadata and generated PNGs have been verified on the live deployment.
 - The deployed mobile Lighthouse check passed at **100 / 100 / 96** (performance / accessibility / best practices); see the saved report in TESTS.md. Recheck after significant changes.
 - Complete BUILD_LOG.md daily, commit on at least five real days within your six-day window, and finish your personal RETRO.md answers.
 - Conduct three real customer conversations and replace the templates. These cannot be generated honestly.

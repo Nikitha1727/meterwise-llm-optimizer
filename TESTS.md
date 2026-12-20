@@ -52,12 +52,18 @@ Local desktop/mobile screenshots are in `public/screenshots/`. Automated browser
 - The user-supplied shared transaction pooler connected successfully. DATABASE_URL, RATE_LIMIT_SECRET and APP_URL are saved as production Vercel secrets; redeployment and live backend checks are pending. These backend checks used a local production server with the real cloud database.
 - A clean temporary checkout passed lint, type-check, all 18 tests and production build after configuring TLS and a one-connection pool.
 
-## Required live checks — pending deployment and provider configuration
+## Observed deployed database results — 2026-12-21 (IST)
+
+- Vercel successfully deployed commit `54c9654` using production DATABASE_URL, RATE_LIMIT_SECRET and APP_URL. No private environment file was committed.
+- The live report endpoint saved a sample workload (HTTP 200). Its anonymous public page and PNG also returned HTTP 200; OG/Twitter metadata and the 1200×630 image dimensions passed. A missing report returned HTTP 404.
+- [Saved verification](reports/database-report-check.json) records the live URL and sample report ID. No AI credits were spent and no email was sent.
+
+## Required live checks — pending provider configuration
 
 - Real Anthropic extraction, review and inferred values; timeout and invalid response fallback.
 - Deployed report save, separate private lead row, Resend receipt, and safe retry.
 - Parallel intake attempts against Postgres: 200 allowed reservations/24h, no 201st call; IP limits persist across instances.
-- Public report and PNG reachable anonymously; HTML contains OG and Twitter card tags; no lead data appears.
+- After email is configured, confirm the private lead information never appears in public report responses. Anonymous report/PNG access and OG/Twitter tags already passed.
 - Confirm GitHub latest commit has green CI after the final submission changes.
 
 No live service or deployed Lighthouse success is claimed without observing it.
