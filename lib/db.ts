@@ -6,8 +6,9 @@ export function db() {
       "Storage is not configured yet. You can still calculate locally.",
     );
   return (client ??= postgres(process.env.DATABASE_URL, {
-    max: 3,
+    max: 1,
     prepare: false,
+    ssl: "require",
     connect_timeout: 10,
   }));
 }

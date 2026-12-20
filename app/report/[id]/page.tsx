@@ -14,14 +14,16 @@ export async function generateMetadata({
   const report = (await loadReport(id)) as Report | null;
   if (!report) return { title: "Report not found" };
   const title = `Save ${money(report.annualSavings)} a year on LLMs | Meterwise`;
-  const image = `${process.env.APP_URL || "http://localhost:3000"}/report/${id}/opengraph-image`;
+  const origin = process.env.APP_URL || "http://localhost:3000";
+  const image = `${origin}/report/${id}/opengraph-image`;
   return {
+    metadataBase: new URL(origin),
     title,
     description:
       "Explore this public LLM cost checkup. Compare models, caching, batch pricing and routing.",
     openGraph: {
       title,
-      url: `${process.env.APP_URL}/report/${id}`,
+      url: `${origin}/report/${id}`,
       images: [image],
     },
     twitter: { card: "summary_large_image", title, images: [image] },

@@ -11,9 +11,9 @@ Deadline supplied by the applicant: 2026-12-21. The assignment was released earl
 
 ## Day 2 — 2026-12-20
 **Hours worked:** Pending — enter your actual time.
-**Shipped today:** Verified the new Supabase project is healthy and that its public schema has no tables. Prepared a guarded terminal setup command to create and verify the required schema once the private connection string is supplied.
-**Learned:** Creating a cloud project does not automatically configure the application database connection. Browser input must be checked before executing SQL.
-**Stuck on:** DATABASE_URL, Anthropic and Resend keys are not configured. Schema creation and live backend tests remain pending.
+**Shipped today:** Applied and verified the four-table Supabase schema with RLS. A local production build saved a real sample report and served its public page, share metadata and PNG; a separate connection confirmed persistence. Verified the shared transaction pooler and configured the client for TLS and one connection per server instance. The three database/origin/rate-limit variables are saved in Vercel Production.
+**Learned:** Serverless deployments use a pooled database connection. Creating a cloud project does not automatically configure the application connection. Browser input must be checked before executing SQL.
+**Stuck on:** Vercel redeployment verification and Anthropic/Resend keys remain incomplete. The deployed backend and real provider flow still need verification.
 **Tomorrow:** Connect the private services, run an end-to-end report/email test, and finish the real conversations and demo.
 
 ## Day 3 — YYYY-MM-DD

@@ -44,10 +44,18 @@ Local desktop/mobile screenshots are in `public/screenshots/`. Automated browser
 
 - Deployed mobile Lighthouse: **Performance 100, Accessibility 100, Best Practices 96** on 2026-12-19 at https://meterwise-llm-optimizer.vercel.app/. All assignment thresholds met. [Saved audit](reports/lighthouse-mobile.json).
 
-## Required live checks — pending service credentials
+## Observed database checks — 2026-12-20
+
+- Applied the schema to the supplied Supabase project. All four tables have RLS enabled and no public access policies.
+- A production build connected over TLS, saved one non-sensitive example report, and returned HTTP 200 for its public page and PNG. The PNG is 1200×630; HTML includes OG image and Twitter card metadata. An unknown report returned HTTP 404.
+- A separate database connection confirmed the saved report persisted, with one hashed rate-limit bucket and no leads or AI reservations created.
+- The user-supplied shared transaction pooler connected successfully. DATABASE_URL, RATE_LIMIT_SECRET and APP_URL are saved as production Vercel secrets; redeployment and live backend checks are pending. These backend checks used a local production server with the real cloud database.
+- A clean temporary checkout passed lint, type-check, all 18 tests and production build after configuring TLS and a one-connection pool.
+
+## Required live checks — pending deployment and provider configuration
 
 - Real Anthropic extraction, review and inferred values; timeout and invalid response fallback.
-- Postgres durable report save, separate private lead row, Resend receipt, and safe retry.
+- Deployed report save, separate private lead row, Resend receipt, and safe retry.
 - Parallel intake attempts against Postgres: 200 allowed reservations/24h, no 201st call; IP limits persist across instances.
 - Public report and PNG reachable anonymously; HTML contains OG and Twitter card tags; no lead data appears.
 - Confirm GitHub latest commit has green CI after the final submission changes.

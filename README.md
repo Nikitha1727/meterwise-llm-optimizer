@@ -6,7 +6,7 @@ Meterwise is a free LLM cost checkup for engineers and founders paying for API u
 
 **Live deployment:** [meterwise-llm-optimizer.vercel.app](https://meterwise-llm-optimizer.vercel.app)
 
-**Setup status:** The manual calculator is deployed. [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) is created and healthy. Its public schema was verified empty on 2026-12-20; table setup and application connection await the private `DATABASE_URL`. AI intake and transactional email also need private service configuration.
+**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The three required database/origin/rate-limit variables are saved in Vercel Production; deployment verification is pending. AI intake and transactional email still need private service configuration.
 **Demo video:** Pending — record a 2–3 minute walkthrough and add the link before submission.
 
 ![Desktop workload form](public/screenshots/desktop.png)
@@ -28,7 +28,7 @@ Open http://localhost:3000. The manual calculator works without credentials. The
 ### Connect the required services
 
 1. Create a Neon or Supabase Postgres database. Run [db/schema.sql](db/schema.sql) in its SQL editor. Use a server connection string with TLS, including `sslmode=require` where required.
-2. Set `DATABASE_URL` in `.env.local`. This is the private database connection string, **not** a public Supabase anonymous key. Use a server role with table access; public REST access has no RLS policies.
+2. Set `DATABASE_URL` in `.env.local`. This is the private database connection string, **not** a public Supabase anonymous key. Use a server role with table access; public REST access has no RLS policies. For Vercel, use the shared transaction pooler on port 6543. The client requires TLS, disables prepared statements and opens at most one connection per server instance.
 After saving `DATABASE_URL`, you can apply and verify the schema from the terminal instead of SQL Editor:
 
 ```sh
