@@ -6,7 +6,7 @@ Meterwise is a free LLM cost checkup for engineers and founders paying for API u
 
 **Live deployment:** [meterwise-llm-optimizer.vercel.app](https://meterwise-llm-optimizer.vercel.app)
 
-**Setup status:** The manual calculator is deployed. Database storage, AI intake and transactional email still need private service configuration.
+**Setup status:** The manual calculator is deployed. [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) is created and healthy. Its public schema was verified empty on 2026-12-20; table setup and application connection await the private `DATABASE_URL`. AI intake and transactional email also need private service configuration.
 **Demo video:** Pending — record a 2–3 minute walkthrough and add the link before submission.
 
 ![Desktop workload form](public/screenshots/desktop.png)
@@ -29,6 +29,14 @@ Open http://localhost:3000. The manual calculator works without credentials. The
 
 1. Create a Neon or Supabase Postgres database. Run [db/schema.sql](db/schema.sql) in its SQL editor. Use a server connection string with TLS, including `sslmode=require` where required.
 2. Set `DATABASE_URL` in `.env.local`. This is the private database connection string, **not** a public Supabase anonymous key. Use a server role with table access; public REST access has no RLS policies.
+After saving `DATABASE_URL`, you can apply and verify the schema from the terminal instead of SQL Editor:
+
+```sh
+npm run db:setup -- iunaxuxnabbmobmmurqu
+```
+
+This command checks the project reference, creates the four required tables in one transaction, verifies row-level security, and never prints your connection string.
+
 3. Set `ANTHROPIC_API_KEY` for AI intake. Use a separate project key dedicated to this app. The model is fixed in the server route; no user may choose it.
 4. Set `RESEND_API_KEY` and `EMAIL_FROM` using a domain you verified with Resend. Test-only Resend accounts can send only to their authorized recipient.
 5. Set `APP_URL` to the actual origin and `RATE_LIMIT_SECRET` to a long random secret. It hashes IP addresses; do not commit it.
