@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-21T11:56:05.490Z",
+  "promptVersion": 2,
+  "input": "We use Claude Opus 5.5 for 40000 support chats per month. Each chat has 3000 input tokens and 500 output tokens. 60% of input is a repeated system prefix and 20% of requests can wait 24 hours. Good enough quality is fine.",
+  "status": 200,
+  "output": {
+    "lines": [
+      {
+        "workload": {
+          "modelId": "claude-opus-5-5",
+          "requests": 40000,
+          "inputTokens": 3000,
+          "outputTokens": 500,
+          "task": "chat",
+          "quality": "good enough is fine",
+          "repeatedPrefix": 60,
+          "batchShare": 20
+        },
+        "inferred": []
+      }
+    ]
+  },
+  "explicitTokenAndRequestFieldsNotInferred": true
+}

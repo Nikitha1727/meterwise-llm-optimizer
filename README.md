@@ -6,7 +6,7 @@ Meterwise is a free LLM cost checkup for engineers and founders paying for API u
 
 **Live deployment:** [meterwise-llm-optimizer.vercel.app](https://meterwise-llm-optimizer.vercel.app)
 
-**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The production Vercel app is connected through the transaction pooler: report saving, public pages, share metadata and PNG generation passed on 2026-12-21 (IST). AI intake now targets Groq Free instead of the paid Claude API; its free key and transactional email still need configuration. No paid plans or credit purchases are required for the manual calculator, storage or sharing.
+**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The production Vercel app is connected through the transaction pooler: report saving, public pages, share metadata and PNG generation passed on 2026-12-21 (IST). A local production build has also completed real Groq Free intake, report saving and an approved Resend email test. The keys are saved privately; adding them to the Vercel deployment is the remaining connection step. No paid plans or credit purchases are required for the manual calculator, storage or sharing.
 **Demo video:** Pending — record a 2–3 minute walkthrough and add the link before submission.
 
 ![Desktop workload form](public/screenshots/desktop.png)
@@ -38,7 +38,7 @@ npm run db:setup -- iunaxuxnabbmobmmurqu
 This command checks the project reference, creates the four required tables in one transaction, verifies row-level security, and never prints your connection string.
 
 3. Set `GROQ_API_KEY` for AI intake. Use a dedicated key from a Groq Free account without adding a payment method. The model is fixed in the server route; no user may choose it.
-4. Set `RESEND_API_KEY` and `EMAIL_FROM` using a domain you verified with Resend. Test-only Resend accounts can send only to their authorized recipient.
+4. Set `RESEND_API_KEY` and `EMAIL_FROM` using a domain you verified with Resend. For the ₹0 demo, `Meterwise <onboarding@resend.dev>` can send only to the Resend account owner. This test sender cannot email arbitrary visitors.
 5. Set `APP_URL` to the actual origin and `RATE_LIMIT_SECRET` to a long random secret. It hashes IP addresses; do not commit it.
 6. Optionally set `NEXT_PUBLIC_BOOKING_URL` to a real booking page. Without it, the lead form records call interest. This is the only public environment variable.
 

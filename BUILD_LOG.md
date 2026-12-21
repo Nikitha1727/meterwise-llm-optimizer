@@ -18,9 +18,9 @@ Deadline supplied by the applicant: 2026-12-21. The assignment was released earl
 
 ## Day 3 — 2026-12-21
 **Hours worked:** Pending — enter your actual time.
-**Shipped today:** Pushed the TLS/pool-size and share-metadata fixes. Vercel deployed the update with the saved production settings. Verified the live report save, anonymous public page, 1200×630 PNG, OG/Twitter tags and missing-report 404.
+**Shipped today:** Pushed the TLS/pool-size and share-metadata fixes. Vercel deployed the update with the saved production settings. Verified the live report save, anonymous public page, 1200×630 PNG, OG/Twitter tags and missing-report 404. Switched intake to Groq Free, passed 24 tests, observed and fixed an inferred-field prompt issue, and completed a real local intake/report/approved-email test.
 **Learned:** Environment variables take effect in a new deployment; saving them alone does not change running functions.
-**Stuck on:** Claude required paid credits. The applicant requested ₹0 setup, so intake was switched to Groq Free with no paid fallback. Groq and Resend still need private setup. The real intake/email flow, personal retrospective, real conversations and demo remain incomplete.
+**Stuck on:** Claude required paid credits. The applicant requested ₹0 setup, so intake was switched to Groq Free with no paid fallback. Groq and Resend keys are now saved privately and the local real-service flow passed. Vercel secret entry is interrupted by active Chrome window changes. General public email still needs a verified domain; personal retrospective review, real conversations and demo remain incomplete.
 **Tomorrow:** Submission deadline is today; complete the remaining genuine work and document any limitations.
 
 ## Day 4 — YYYY-MM-DD

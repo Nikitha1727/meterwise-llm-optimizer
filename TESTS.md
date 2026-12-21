@@ -69,9 +69,16 @@ Local desktop/mobile screenshots are in `public/screenshots/`. Automated browser
 - Replaced the paid Claude connection with Groq Free (`openai/gpt-oss-20b`) using native fetch; no new runtime dependency.
 - Clean verification passed lint, type-check, all 24 tests and production build. The six new intake route tests use fake responses and never call an external API or database. Live Groq testing awaits a free account key.
 
+## Real free service checks — 2026-12-21
+
+- A local production build called the real Groq Free API, validated the extracted fields, saved the resulting report and sent one explicitly approved test report through Resend. The provider accepted it; inbox delivery was not asserted. [Evidence](reports/free-services-check.json).
+- The first response overmarked inferred fields. After the prompt correction, the same real input returned correct checked fields and an empty inferred list. [Retest](reports/intake-prompt-check.json).
+- Resend's default sender reaches only the account owner. A verified domain is still needed to email arbitrary visitors. These results do not claim that general public email delivery works.
+- Deployment secrets are being connected; a live-site intake check is still pending.
+
 ## Required live checks — pending provider configuration
 
-- Real Groq Free extraction, review and inferred values; timeout and invalid response fallback.
+- Repeat the validated Groq intake on the deployed URL after saving production secrets. Timeout, invalid JSON, quota and cap fallback are covered by isolated tests.
 - Deployed report save, separate private lead row, Resend receipt, and safe retry.
 - Parallel intake attempts against Postgres: 200 allowed reservations/24h, no 201st call; IP limits persist across instances.
 - After email is configured, confirm the private lead information never appears in public report responses. Anonymous report/PNG access and OG/Twitter tags already passed.
