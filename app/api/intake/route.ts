@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       .object({ description: z.string().trim().min(10).max(3000) })
       .strict()
       .parse(await readBody(request));
-    if (!process.env.ANTHROPIC_API_KEY)
+    if (!process.env.GROQ_API_KEY)
       throw new HttpError(
         "AI intake is turned off. Please fill in the manual form below.",
         503,
@@ -28,36 +28,42 @@ export async function POST(request: Request) {
         "Intake prompt exceeds the safety limit. Use the manual form.",
         413,
       );
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
-        "x-api-key": process.env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
+        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        model: "claude-haiku-5-5",
-        max_tokens: 3000,
-        system: prompt,
-        messages: [{ role: "user", content: description }],
+        model: "openai/gpt-oss-20b",
+        max_completion_tokens: 3000,
+        reasoning_effort: "low",
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: prompt },
+          { role: "user", content: description },
+        ],
       }),
       signal: AbortSignal.timeout(15000),
     });
+    if (response.status === 429)
+      throw new HttpError(
+        "The free AI quota is busy or used up. Please use the manual form.",
+        429,
+      );
     if (!response.ok)
       throw new HttpError(
         "AI intake could not complete. Please use the manual form.",
         503,
       );
     const result = await response.json();
-    if (result.stop_reason !== "end_turn")
+    const choice = result.choices?.[0];
+    if (choice?.finish_reason !== "stop")
       throw new HttpError(
         "AI output was incomplete. Please use the manual form.",
         503,
       );
-    const text = result.content
-      ?.filter((b: { type: string }) => b.type === "text")
-      .map((b: { text: string }) => b.text)
-      .join("");
+    const text = choice.message?.content;
     const parsed = intakeSchema.parse(JSON.parse(text));
     return Response.json(parsed);
   } catch (error) {

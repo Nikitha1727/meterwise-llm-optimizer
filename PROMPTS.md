@@ -1,6 +1,6 @@
 # Plain-English intake prompt
 
-This is the only LLM feature. The system prompt below is an exact snapshot from lib/prompt.ts including supported identifiers and JSON Schema. The user message is the visitor's description verbatim, limited to 3,000 characters. There are no other prompts.
+This is the only LLM feature. It uses Groq Free (`openai/gpt-oss-20b`) in JSON object mode, followed by Zod validation. No extra SDK is installed. The system prompt below is an exact snapshot from lib/prompt.ts including supported identifiers and JSON Schema. The user message is the visitor's description verbatim, limited to 3,000 characters. There are no other prompts.
 
 ## Exact full system prompt
 

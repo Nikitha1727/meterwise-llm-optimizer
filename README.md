@@ -6,7 +6,7 @@ Meterwise is a free LLM cost checkup for engineers and founders paying for API u
 
 **Live deployment:** [meterwise-llm-optimizer.vercel.app](https://meterwise-llm-optimizer.vercel.app)
 
-**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The production Vercel app is connected through the transaction pooler: report saving, public pages, share metadata and PNG generation passed on 2026-12-21 (IST). AI intake and transactional email still need private service configuration.
+**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The production Vercel app is connected through the transaction pooler: report saving, public pages, share metadata and PNG generation passed on 2026-12-21 (IST). AI intake now targets Groq Free instead of the paid Claude API; its free key and transactional email still need configuration. No paid plans or credit purchases are required for the manual calculator, storage or sharing.
 **Demo video:** Pending — record a 2–3 minute walkthrough and add the link before submission.
 
 ![Desktop workload form](public/screenshots/desktop.png)
@@ -37,17 +37,17 @@ npm run db:setup -- iunaxuxnabbmobmmurqu
 
 This command checks the project reference, creates the four required tables in one transaction, verifies row-level security, and never prints your connection string.
 
-3. Set `ANTHROPIC_API_KEY` for AI intake. Use a separate project key dedicated to this app. The model is fixed in the server route; no user may choose it.
+3. Set `GROQ_API_KEY` for AI intake. Use a dedicated key from a Groq Free account without adding a payment method. The model is fixed in the server route; no user may choose it.
 4. Set `RESEND_API_KEY` and `EMAIL_FROM` using a domain you verified with Resend. Test-only Resend accounts can send only to their authorized recipient.
 5. Set `APP_URL` to the actual origin and `RATE_LIMIT_SECRET` to a long random secret. It hashes IP addresses; do not commit it.
 6. Optionally set `NEXT_PUBLIC_BOOKING_URL` to a real booking page. Without it, the lead form records call interest. This is the only public environment variable.
 
-AI and email secrets never enter the client. Missing configuration produces a clear error and leaves the manual calculator usable. AI descriptions are sent to Anthropic but are not stored by this app. Reports become public only after the visitor creates a link or requests an email. Never enter secrets in workload descriptions.
+AI and email secrets never enter the client. Missing configuration produces a clear error and leaves the manual calculator usable. AI descriptions are sent to Groq but are not stored by this app. Reports become public only after the visitor creates a link or requests an email. Never enter secrets in workload descriptions.
 
 ### Beginner account setup
 
 - **Supabase:** Open [the dashboard](https://supabase.com/dashboard), create a project and choose a database password privately. Run `db/schema.sql` in SQL Editor. Use Connect to copy a pooled Postgres connection string; replace its password placeholder locally. [Connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres).
-- **Anthropic:** Open [Claude Console](https://console.anthropic.com/), create a dedicated API key for this app and place it in `ANTHROPIC_API_KEY`. API billing is separate from a chat subscription. Complete any billing steps yourself; do not share the key. [API guide](https://platform.claude.com/docs/en/api/overview).
+- **Groq Free:** Open [Groq Console](https://console.groq.com/keys), sign in and create a dedicated API key. Set `GROQ_API_KEY` privately. Keep the account on the Free plan without a payment method. The intake uses GPT-OSS 20B; provider quota exhaustion falls back to the manual form. [Free limits](https://console.groq.com/docs/rate-limits), [billing rules](https://console.groq.com/docs/billing-faqs).
 - **Resend:** Open [Resend](https://resend.com), create an API key, add a domain you own, and follow its DNS verification steps. Set `EMAIL_FROM` to an address at that verified domain. A public launch needs a verified sending domain; the default testing sender is restricted. [Domain guide](https://resend.com/docs/dashboard/domains/introduction).
 - **Vercel:** This repository is already connected to the [Meterwise Vercel project](https://vercel.com/nikithas-projects-1d5cc8ec/meterwise-llm-optimizer). Add private environment variables in that existing project, set `APP_URL` to the live origin and redeploy. Future pushes to `main` deploy automatically. [Git deployment guide](https://vercel.com/docs/git).
 
@@ -77,7 +77,7 @@ CI runs lint, type-check, tests and build on pushes to `main` and pull requests.
 
 ## Before submitting
 
-- Connect Anthropic and Resend; verify a real intake → review → report → email → public URL flow. Postgres report saving is verified on the live site.
+- Connect Groq Free and Resend; verify a real intake → review → report → email → public URL flow. Postgres report saving is verified on the live site.
 - Add the demo video above. Public report pages, share metadata and generated PNGs have been verified on the live deployment.
 - The deployed mobile Lighthouse check passed at **100 / 100 / 96** (performance / accessibility / best practices); see the saved report in TESTS.md. Recheck after significant changes.
 - Complete BUILD_LOG.md daily, commit on at least five real days within your six-day window, and finish your personal RETRO.md answers.

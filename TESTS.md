@@ -1,6 +1,6 @@
 # Tests
 
-Run `npm ci`, then `npm test`. Vitest runs 18 tests. Lint: `npm run lint`. Type-check: `npm run typecheck`. Production build: `npm run build`.
+Run `npm ci`, then `npm test`. Vitest runs 24 tests. Lint: `npm run lint`. Type-check: `npm run typecheck`. Production build: `npm run build`.
 
 | File | Automated test | Covers |
 | --- | --- | --- |
@@ -22,6 +22,12 @@ Run `npm ci`, then `npm test`. Vitest runs 18 tests. Lint: `npm run lint`. Type-
 | tests/schema.test.ts | Lead validation | Email, consent and honeypot |
 | tests/server.test.ts | Body limit | Reject oversized streams before parsing |
 | tests/server.test.ts | Malformed JSON | Clear rejection |
+| tests/intake.test.ts | Free provider response | Fixed Groq model, validated fields and inferred markers |
+| tests/intake.test.ts | Missing key | Manual fallback without a provider request |
+| tests/intake.test.ts | Free quota exhaustion | Clear message and no automatic retry |
+| tests/intake.test.ts | Malformed JSON | Manual fallback for invalid provider data |
+| tests/intake.test.ts | Truncation | Reject incomplete responses |
+| tests/intake.test.ts | Daily cap | No provider call when the persistent cap rejects intake |
 
 ## Browser checks
 
@@ -58,9 +64,14 @@ Local desktop/mobile screenshots are in `public/screenshots/`. Automated browser
 - The live report endpoint saved a sample workload (HTTP 200). Its anonymous public page and PNG also returned HTTP 200; OG/Twitter metadata and the 1200×630 image dimensions passed. A missing report returned HTTP 404.
 - [Saved verification](reports/database-report-check.json) records the live URL and sample report ID. No AI credits were spent and no email was sent.
 
+## Free intake migration — 2026-12-21
+
+- Replaced the paid Claude connection with Groq Free (`openai/gpt-oss-20b`) using native fetch; no new runtime dependency.
+- Clean verification passed lint, type-check, all 24 tests and production build. The six new intake route tests use fake responses and never call an external API or database. Live Groq testing awaits a free account key.
+
 ## Required live checks — pending provider configuration
 
-- Real Anthropic extraction, review and inferred values; timeout and invalid response fallback.
+- Real Groq Free extraction, review and inferred values; timeout and invalid response fallback.
 - Deployed report save, separate private lead row, Resend receipt, and safe retry.
 - Parallel intake attempts against Postgres: 200 allowed reservations/24h, no 201st call; IP limits persist across instances.
 - After email is configured, confirm the private lead information never appears in public report responses. Anonymous report/PNG access and OG/Twitter tags already passed.

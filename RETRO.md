@@ -18,7 +18,7 @@ The trade-off is that the estimate is conservative. It does not stack cache and 
 
 ## 3. How the intake prompt evolved
 
-Live prompt evaluation has not happened yet because an Anthropic key has not been configured. There is one implemented prompt version, not a fabricated history of several evaluated versions. It instructs the model to return JSON, use current catalog identifiers, split separate jobs, convert daily counts using 30 days, and mark every inferred field. Zod checks numeric ranges, task and quality enums, line limits and unknown properties before the visitor sees editable fields.
+Live prompt evaluation has not happened yet because the original Claude account needed paid credits. After the applicant requested a zero-cost project, intake was changed to Groq Free; the new key and live evaluation are still pending. There is one implemented prompt version, not a fabricated history of several evaluated versions. It instructs the model to return JSON, use current catalog identifiers, split separate jobs, convert daily counts using 30 days, and mark every inferred field. Zod checks numeric ranges, task and quality enums, line limits and unknown properties before the visitor sees editable fields.
 
 A useful future evaluation input is: “We tag 5,000 tickets a day, use Claude, and most can wait until tomorrow.” This input is ambiguous about the exact model, token counts and delayed percentage. A valid result should infer and mark the model and token defaults, convert 5,000/day into 150,000/month, and expose any assumed batch share for review. It must not claim those assumptions were explicitly supplied.
 
@@ -30,7 +30,7 @@ OpenAI Codex generated and edited the first implementation, investigated officia
 
 One concrete AI mistake caught during local checks was assuming batch processing must lower the bill after caching. The calculation was revised and a regression test added. Another mechanical mistake was replacing closing anchor tags too broadly while adopting Next.js Link, which produced a mismatched skip-link tag. The production compiler caught it and the tag was corrected. These are actual local development issues, not invented customer incidents.
 
-The generated documentation deliberately does not claim successful deployment, delivered transactional email, measured provider quality, customer interviews, or a week of real commit history. Those are evidence that code generation cannot supply. The applicant still needs to inspect the price data, run a live end-to-end check, record a demo and complete real conversations. Before an interview, walk through the engine and server limits aloud and verify that every claim in the final README and retrospective is one you personally understand and can defend.
+The deployment and database report/share checks are now verified. The documentation still does not claim delivered transactional email, measured provider quality, customer interviews, or a week of real commit history. Those are evidence that code generation cannot supply. The applicant still needs to inspect the price data, run a live end-to-end check, record a demo and complete real conversations. Before an interview, walk through the engine and server limits aloud and verify that every claim in the final README and retrospective is one you personally understand and can defend.
 
 ## 5. Self-rating
 
