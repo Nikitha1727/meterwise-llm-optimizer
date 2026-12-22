@@ -6,7 +6,7 @@ Meterwise is a free LLM cost checkup for engineers and founders paying for API u
 
 **Live deployment:** [meterwise-llm-optimizer.vercel.app](https://meterwise-llm-optimizer.vercel.app)
 
-**Setup status:** The manual calculator is deployed. The [Supabase project](https://supabase.com/dashboard/project/iunaxuxnabbmobmmurqu) has all four tables with row-level security enabled. A local production build saved a real sample report and returned its public page, share metadata and 1200×630 PNG on 2026-12-20. The transaction pooler connection also passed. The production Vercel app is connected through the transaction pooler: report saving, public pages, share metadata and PNG generation passed on 2026-12-21 (IST). A local production build has also completed real Groq Free intake, report saving and an approved Resend email test. The keys are saved privately; adding them to the Vercel deployment is the remaining connection step. No paid plans or credit purchases are required for the manual calculator, storage or sharing.
+**Setup status:** The deployed calculator, Groq Free intake, Supabase report storage, public report pages and 1200×630 share images are verified. Production service keys are configured. Resend accepted one approved test email, and the deployed retry correctly avoided sending a duplicate. The ₹0 test sender emails only the project owner; arbitrary visitors can save public links but cannot receive email until a sending domain is verified. No paid plan or credit purchase was made. Latest live verification: 2026-12-22 (IST); see [TESTS.md](TESTS.md).
 **Demo video:** Pending — record a 2–3 minute walkthrough and add the link before submission.
 
 ![Desktop workload form](public/screenshots/desktop.png)
@@ -77,10 +77,10 @@ CI runs lint, type-check, tests and build on pushes to `main` and pull requests.
 
 ## Before submitting
 
-- Connect Groq Free and Resend; verify a real intake → review → report → email → public URL flow. Postgres report saving is verified on the live site.
+- The service connections and live intake/report/share checks are complete. To email arbitrary visitors, configure a verified sending domain. The current free test sender is limited to the account owner; personally confirm its test email arrived.
 - Add the demo video above. Public report pages, share metadata and generated PNGs have been verified on the live deployment.
 - The deployed mobile Lighthouse check passed at **100 / 100 / 96** (performance / accessibility / best practices); see the saved report in TESTS.md. Recheck after significant changes.
-- Complete BUILD_LOG.md daily, commit on at least five real days within your six-day window, and finish your personal RETRO.md answers.
+- Enter your actual hours in BUILD_LOG.md and finish your personal RETRO.md answers. The required five commit days within the original six-day window were not achieved; keep that limitation explicit and do not backdate history.
 - Conduct three real customer conversations and replace the templates. These cannot be generated honestly.
 
 ## Reading the code

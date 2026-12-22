@@ -23,12 +23,12 @@ Deadline supplied by the applicant: 2026-12-21. The assignment was released earl
 **Stuck on:** Claude required paid credits. The applicant requested ₹0 setup, so intake was switched to Groq Free with no paid fallback. Groq and Resend keys are now saved privately and the local real-service flow passed. Vercel secret entry is interrupted by active Chrome window changes. General public email still needs a verified domain; personal retrospective review, real conversations and demo remain incomplete.
 **Tomorrow:** Submission deadline is today; complete the remaining genuine work and document any limitations.
 
-## Day 4 — YYYY-MM-DD
-**Hours worked:** Pending
-**Shipped today:** Pending
-**Learned:** Pending
-**Stuck on:** Pending
-**Tomorrow:** Pending
+## Day 4 — 2026-12-22
+**Hours worked:** Pending — enter your actual time.
+**Shipped today:** Completed production secret setup and verified the deployed free AI extraction, report save, public page, share metadata and PNG. Confirmed the deployed email retry recognizes the already-sent test message without a duplicate. Added an honest free-demo email notice. These checks occurred after the supplied December 21 deadline and must not be represented as on-time submission work.
+**Learned:** A provider accepting an email is different from confirmed inbox delivery. A test sender is not a general public email service.
+**Stuck on:** Arbitrary-recipient email needs a verified domain. The demo video, real interviews, actual hours and personal retrospective review remain with the applicant. The original five-day commit requirement was not met.
+**Tomorrow:** Do not claim the original deadline was met. Finish the genuine personal deliverables and describe the limitations accurately.
 
 ## Day 5 — YYYY-MM-DD
 **Hours worked:** Pending

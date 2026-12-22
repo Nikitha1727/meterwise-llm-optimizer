@@ -74,14 +74,21 @@ Local desktop/mobile screenshots are in `public/screenshots/`. Automated browser
 - A local production build called the real Groq Free API, validated the extracted fields, saved the resulting report and sent one explicitly approved test report through Resend. The provider accepted it; inbox delivery was not asserted. [Evidence](reports/free-services-check.json).
 - The first response overmarked inferred fields. After the prompt correction, the same real input returned correct checked fields and an empty inferred list. [Retest](reports/intake-prompt-check.json).
 - Resend's default sender reaches only the account owner. A verified domain is still needed to email arbitrary visitors. These results do not claim that general public email delivery works.
-- Deployment secrets are being connected; a live-site intake check is still pending.
+- Production service keys are now saved in Vercel. The subsequent deployed checks are recorded below.
 
-## Required live checks — pending provider configuration
+## Final deployed checks — 2026-12-22 (IST)
 
-- Repeat the validated Groq intake on the deployed URL after saving production secrets. Timeout, invalid JSON, quota and cap fallback are covered by isolated tests.
-- Deployed report save, separate private lead row, Resend receipt, and safe retry.
-- Parallel intake attempts against Postgres: 200 allowed reservations/24h, no 201st call; IP limits persist across instances.
-- After email is configured, confirm the private lead information never appears in public report responses. Anonymous report/PNG access and OG/Twitter tags already passed.
-- Confirm GitHub latest commit has green CI after the final submission changes.
+- Groq Free extraction and report creation on the live URL returned HTTP 200 with correct checked values and `inferred: []`. [Live intake evidence](reports/live-intake-check.json).
+- The resulting anonymous report page and PNG returned HTTP 200. The image is 1200×630, OG/Twitter metadata is present, and the approved test recipient address is absent from the public HTML. [Final verification](reports/final-live-check.json).
+- A database read confirmed the original approved test email was marked sent. Repeating that exact lead request on the live endpoint returned the already-emailed message, without sending another email.
+- A scan of tracked files and the built browser assets found zero matches for the configured private values. `.env.local` remains ignored by Git.
+- The current UI explicitly explains the free-demo email limitation. Arbitrary-recipient delivery is not claimed.
+
+## Remaining manual checks and submission work
+
+- Personally confirm the approved test message arrived; provider acceptance alone does not prove inbox delivery.
+- General public email requires a verified sender domain. No domain was purchased.
+- A real 200-request concurrency stress run against the daily reservation cap has not been performed; isolated tests verify that cap rejection prevents the provider request.
+- Record the demo and complete the real interviews, hours, self-ratings and personal review of RETRO.md.
 
 No live service or deployed Lighthouse success is claimed without observing it.

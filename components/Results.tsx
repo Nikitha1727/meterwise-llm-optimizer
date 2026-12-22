@@ -251,6 +251,10 @@ export default function Results({
             }
           }}
         >
+          <small>
+            Free demo: email delivery is limited to the project owner. Everyone
+            can create a public report link.
+          </small>
           <label>
             Email
             <input
